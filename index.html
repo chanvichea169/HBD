@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday SivEii</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,600;1,300&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap");
+
+      :root {
+        --primary-rose: #ff4d6d;
+        --deep-bg: #0f0105;
+        --accent-pink: #ff85a1;
+        --gold: #ffd700;
+        --gold-light: #fff5e1;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--deep-bg);
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Montserrat", sans-serif;
+        perspective: 1000px;
+      }
+
+      /* Magical Aura Follower */
+      #aura {
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        transition: width 0.5s, height 0.5s;
+      }
+
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .container {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 3.5rem 3.5rem;
+        width: 95%;
+        max-width: 650px;
+        border-radius: 50px;
+
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(255, 215, 0, 0.03) 100%
+        );
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        box-shadow: 0 50px 120px rgba(0, 0, 0, 0.8),
+          inset 0 0 50px rgba(255, 215, 0, 0.05);
+
+        animation: containerEntrance 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+      }
+
+      @keyframes containerEntrance {
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .icon-header {
+        position: relative;
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        filter: drop-shadow(0 0 20px var(--gold));
+        animation: cakeBounce 3s ease-in-out infinite;
+      }
+
+      @keyframes cakeBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(5deg);
+        }
+      }
+
+      .title {
+        font-family: "Great Vibes", cursive;
+        font-size: 3.8rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to bottom, #ffffff 20%, var(--gold) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        line-height: 1.2;
+      }
+
+      .message-box {
+        min-height: 160px;
+        margin-bottom: 1rem;
+      }
+
+      .message-content {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: #fff0f3;
+        font-weight: 300;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .rose-art {
+        width: 80px;
+        height: auto;
+        margin: 15px auto;
+        display: block;
+        fill: var(--gold);
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+      }
+
+      .signature {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.8rem;
+        color: var(--gold);
+        margin-top: 1rem;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: all 2s ease;
+      }
+
+      .signature.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-btn {
+        background: linear-gradient(45deg, var(--gold), #b8860b);
+        border: none;
+        color: black;
+        padding: 16px 45px;
+        font-size: 0.9rem;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: all 0.4s;
+        letter-spacing: 3px;
+        font-weight: 800;
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        margin-top: 20px;
+        text-transform: uppercase;
+      }
+
+      .reveal-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        background: linear-gradient(45deg, #fff, var(--gold));
+      }
+
+      @media (max-width: 600px) {
+        .title {
+          font-size: 2.8rem;
+        }
+        .message-content {
+          font-size: 1.1rem;
+        }
+        .container {
+          padding: 2.5rem 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="aura"></div>
+
+    <div id="canvas-container">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="container">
+      <div class="icon-header">🎁✨</div>
+
+      <h1 class="title">Happy Birthday, SivEii!</h1>
+
+      <div class="message-box">
+        <p id="typewriter" class="message-content"></p>
+      </div>
+
+      <svg class="rose-art" viewBox="0 0 100 100">
+        <path
+          d="M50 30c0-10 10-15 20-5 5 10-5 20-20 25-15-5-25-15-20-25 10-10 20-5 20 5z"
+          fill="var(--gold)"
+        />
+        <path
+          d="M50 35c-5-8-15-5-15 5 0 10 15 15 15 25 0-10 15-15 15-25 0-10-10-13-15-5z"
+          fill="#b8860b"
+        />
+        <path d="M50 50v40" stroke="#ffd700" stroke-width="2" />
+      </svg>
+
+      <div id="signature" class="signature">Best wishes, Vichea</div>
+
+      <button class="reveal-btn" onclick="celebrate()">Celebrate!</button>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      const aura = document.getElementById("aura");
+      let width, height;
+      let elements = [];
+      let stars = [];
+
+      function init() {
+        resize();
+        createStars();
+        animate();
+        setTimeout(typeEffect, 1500);
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", (e) => {
+        aura.style.left = e.clientX + "px";
+        aura.style.top = e.clientY + "px";
+      });
+
+      function createStars() {
+        stars = [];
+        for (let i = 0; i < 200; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 2,
+            opacity: Math.random(),
+            blinkSpeed: Math.random() * 0.015 + 0.005,
+          });
+        }
+      }
+
+      const text =
+        "Wishing you a very Happy Birthday, SivEii! May your day be filled with laughter, your heart with joy, and your life with happiness. I hope this new year of your life brings you everything you've been wishing for. Have a wonderful celebration! 🎉🎂";
+      let charIdx = 0;
+
+      function typeEffect() {
+        if (charIdx < text.length) {
+          document.getElementById("typewriter").innerHTML +=
+            text.charAt(charIdx);
+          charIdx++;
+          setTimeout(typeEffect, 35);
+        } else {
+          document.getElementById("signature").classList.add("show");
+        }
+      }
+
+      class CelebrateElement {
+        constructor(x, y, isBurst = false) {
+          this.x = x;
+          this.y = y;
+          this.size = Math.random() * 12 + 4;
+          const colors = [
+            "#ffd700",
+            "#ff4d6d",
+            "#ffffff",
+            "#ff85a1",
+            "#b8860b",
+          ];
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+          this.vx = (Math.random() - 0.5) * (isBurst ? 18 : 5);
+          this.vy = isBurst
+            ? (Math.random() - 0.5) * 18
+            : -Math.random() * 3 - 2;
+          this.opacity = 1;
+          this.decay = isBurst ? 0.015 : 0.006;
+          this.rotation = Math.random() * 360;
+          this.rotationSpeed = (Math.random() - 0.5) * 10;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate((this.rotation * Math.PI) / 180);
+          ctx.globalAlpha = this.opacity;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.rect(-this.size / 2, -this.size / 2, this.size, this.size);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vy += 0.1;
+          this.rotation += this.rotationSpeed;
+          this.opacity -= this.decay;
+        }
+      }
+
+      function celebrate() {
+        for (let i = 0; i < 120; i++) {
+          elements.push(new CelebrateElement(width / 2, height / 2, true));
+        }
+        aura.style.width = "1300px";
+        aura.style.height = "1300px";
+        setTimeout(() => {
+          aura.style.width = "500px";
+          aura.style.height = "500px";
+        }, 600);
+      }
+
+      function animate() {
+        const grad = ctx.createRadialGradient(
+          width / 2,
+          height / 2,
+          0,
+          width / 2,
+          height / 2,
+          width
+        );
+        grad.addColorStop(0, "#1a0108");
+        grad.addColorStop(1, "#050002");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        stars.forEach((star) => {
+          star.opacity += star.blinkSpeed;
+          if (star.opacity > 1 || star.opacity < 0) star.blinkSpeed *= -1;
+          ctx.globalAlpha = Math.max(0, star.opacity);
+          ctx.fillStyle = "white";
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (Math.random() < 0.2) {
+          elements.push(new CelebrateElement(Math.random() * width, -20));
+        }
+
+        for (let i = elements.length - 1; i >= 0; i--) {
+          elements[i].update();
+          elements[i].draw();
+          if (elements[i].opacity <= 0) elements.splice(i, 1);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      init();
+    </script>
+  </body>
+</html>
